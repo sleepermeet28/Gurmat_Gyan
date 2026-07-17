@@ -1,0 +1,92 @@
+/* ============================================================
+   Gurmat Gyan – Global CSS Reset & Design Tokens
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Brand Palette ── */
+  --color-obsidian:       #1A1D20;
+  --color-obsidian-light: #22272D;
+  --color-obsidian-mid:   #2C3038;
+  --color-obsidian-border:#3A3F4A;
+  --color-gold:           #C5A880;
+  --color-gold-light:     #D9C4A0;
+  --color-gold-glow:      rgba(197,168,128,0.15);
+  --color-gold-dark:      #9E8560;
+  --color-blue-primary:   #1E6091;
+  --color-blue-hover:     #1A5480;
+  --color-blue-light:     rgba(30,96,145,0.15);
+  --color-white:          #FFFFFF;
+  --color-off-white:      #F8F6F2;
+  --color-cream:          #FAF7F2;
+
+  /* ── Text Colors ── */
+  --text-primary:    #FFFFFF;
+  --text-secondary:  #A0A8B4;
+  --text-muted:      #6B7280;
+  --text-dark:       #1A1D20;
+  --text-dark-mid:   #374151;
+
+  /* ── Shadows ── */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.5);
+  --shadow-gold: 0 0 24px rgba(197,168,128,0.2);
+
+  /* ── Radius ── */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow:   0.4s ease;
+
+  /* ── Font ── */
+  --font-brand: 'Cinzel', serif;
+  --font-ui:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-gurmukhi: 'Noto Sans Gurmukhi', sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--color-obsidian);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-obsidian-border);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-dark);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-gold-glow);
+  color: var(--color-gold);
+}

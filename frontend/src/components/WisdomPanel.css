@@ -1,0 +1,368 @@
+/* ============================================================
+   WisdomPanel.css – Right Panel: Avatar, Status, Animations
+   ============================================================ */
+
+/* ── Wisdom Panel Container ── */
+.wisdom-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 24px 16px;
+  background: var(--color-white);
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ── Panel Header Divider ── */
+.wisdom-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.wisdom-header-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D1C4B0, transparent);
+}
+
+.wisdom-header-text {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9E8E7A;
+  white-space: nowrap;
+}
+
+/* ── Status Bar ── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: #F3EDE5;
+  border: 1px solid #E8DDD0;
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 20px;
+  transition: all var(--transition-normal);
+}
+
+.status-bar--active {
+  background: linear-gradient(135deg, #EEF7FF, #E8F4FF);
+  border-color: rgba(30, 96, 145, 0.2);
+  box-shadow: 0 2px 12px rgba(30, 96, 145, 0.12);
+}
+
+.status-bar--bottom {
+  margin-top: 16px;
+  margin-bottom: 0;
+  justify-content: center;
+}
+
+.status-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #5A4F40;
+  flex: 1;
+  line-height: 1.2;
+}
+
+.status-sublabel {
+  font-size: 0.72rem;
+  color: #8B7D6B;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ── Status Dot ── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot-color, #6B7280);
+  flex-shrink: 0;
+  transition: background var(--transition-normal);
+}
+
+.status-dot--pulse {
+  animation: dot-pulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 0 0 var(--dot-color);
+}
+
+@keyframes dot-pulse {
+  0%  { box-shadow: 0 0 0 0 var(--dot-color); }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100%{ box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ── Audio Wave ── */
+.audio-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: #B0A090;
+  height: 5px;
+  transition: all var(--transition-normal);
+}
+
+.audio-wave--active .wave-bar {
+  background: var(--color-blue-primary);
+  animation: wave-anim 0.8s ease-in-out infinite alternate;
+}
+
+.audio-wave--active .wave-bar:nth-child(1) { animation-delay: 0.0s; --max-h: 8px;  }
+.audio-wave--active .wave-bar:nth-child(2) { animation-delay: 0.1s; --max-h: 16px; }
+.audio-wave--active .wave-bar:nth-child(3) { animation-delay: 0.2s; --max-h: 12px; }
+.audio-wave--active .wave-bar:nth-child(4) { animation-delay: 0.3s; --max-h: 18px; }
+.audio-wave--active .wave-bar:nth-child(5) { animation-delay: 0.2s; --max-h: 12px; }
+.audio-wave--active .wave-bar:nth-child(6) { animation-delay: 0.1s; --max-h: 16px; }
+.audio-wave--active .wave-bar:nth-child(7) { animation-delay: 0.0s; --max-h: 8px;  }
+
+@keyframes wave-anim {
+  from { height: 5px; }
+  to   { height: var(--max-h, 14px); }
+}
+
+/* ── Avatar Section ── */
+.avatar-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  max-height: 400px;
+}
+
+/* Decorative Rings */
+.avatar-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid #E8DDD0;
+  pointer-events: none;
+  transition: all var(--transition-slow);
+}
+
+.avatar-ring--outer {
+  width: 280px;
+  height: 280px;
+  border-color: #E0D4C4;
+}
+
+.avatar-ring--inner {
+  width: 220px;
+  height: 220px;
+  border-color: #EAE0D4;
+}
+
+.avatar-ring--animated {
+  border-color: rgba(30, 96, 145, 0.15);
+  animation: ring-rotate 8s linear infinite;
+}
+
+.avatar-ring--animated.avatar-ring--outer {
+  border-style: dashed;
+  animation-direction: normal;
+}
+
+.avatar-ring--animated.avatar-ring--inner {
+  border-style: dashed;
+  animation-direction: reverse;
+}
+
+@keyframes ring-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Avatar Glow */
+.avatar-glow {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(197, 168, 128, 0.12) 0%, transparent 70%);
+  transition: all var(--transition-slow);
+  pointer-events: none;
+}
+
+.avatar-glow--active {
+  background: radial-gradient(circle, rgba(30, 96, 145, 0.12) 0%, transparent 70%);
+  width: 240px;
+  height: 240px;
+}
+
+/* Avatar Frame */
+.avatar-frame {
+  position: relative;
+  width: 200px;
+  height: 230px;
+  border-radius: 30% 30% 50% 50%;
+  overflow: hidden;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    0 0 0 4px #F5EDE0,
+    0 0 0 7px #E8DDD0;
+  background: #F0E8DC;
+  transition: box-shadow var(--transition-slow);
+}
+
+.avatar-frame:hover {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.16),
+    0 0 0 4px #E8DDD0,
+    0 0 0 7px rgba(197, 168, 128, 0.4);
+}
+
+.scholar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  transform: scale(1.02);
+}
+
+.scholar-image--loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.scholar-image--active {
+  animation: avatar-float 3s ease-in-out infinite;
+}
+
+@keyframes avatar-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-6px) scale(1.01); }
+}
+
+/* Avatar Placeholder */
+.avatar-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #F5EDE0, #EAD9C4);
+}
+
+.avatar-placeholder-icon {
+  font-size: 4rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+/* ── Floating Particles ── */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+}
+
+.particles--visible {
+  opacity: 1;
+}
+
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  opacity: 0.6;
+  transform-origin: 0 0;
+  animation: particle-orbit 4s linear infinite;
+  animation-delay: var(--particle-delay, 0s);
+}
+
+@keyframes particle-orbit {
+  0%   { transform: rotate(var(--particle-angle, 0deg)) translateX(120px) scale(1); opacity: 0.6; }
+  50%  { opacity: 1; }
+  100% { transform: rotate(calc(var(--particle-angle, 0deg) + 360deg)) translateX(120px) scale(0.5); opacity: 0; }
+}
+
+/* ── Wisdom Quote ── */
+.wisdom-quote {
+  text-align: center;
+  padding: 16px 20px;
+  margin-top: 4px;
+  border-top: 1px solid #EDE4D8;
+  width: 100%;
+}
+
+.quote-symbol {
+  font-size: 1.8rem;
+  color: var(--color-gold);
+  line-height: 1;
+  display: block;
+  margin-bottom: 4px;
+  opacity: 0.6;
+}
+
+.quote-text {
+  font-family: var(--font-gurmukhi);
+  font-size: 0.82rem;
+  color: #4A3F30;
+  line-height: 1.6;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.quote-translation {
+  font-size: 0.72rem;
+  color: #8B7D6B;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ── Panel Footer ── */
+.wisdom-panel-footer {
+  padding: 8px 0 4px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.footer-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #C5B89E;
+  animation: footer-dot-pulse 2s ease-in-out infinite;
+  animation-delay: var(--dot-delay, 0s);
+}
+
+@keyframes footer-dot-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%       { opacity: 0.8; transform: scale(1.2); }
+}

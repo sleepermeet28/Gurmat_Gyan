@@ -1,0 +1,51 @@
+/* ============================================================
+   App.css – Root Layout: 60/40 Split Screen
+   ============================================================ */
+
+.app-container {
+  display: grid;
+  grid-template-columns: 60fr 40fr;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--color-obsidian);
+}
+
+/* ── Left Chat Panel ── */
+.panel-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-obsidian);
+  border-right: 1px solid var(--color-obsidian-border);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Right Wisdom Panel ── */
+.panel-wisdom {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-white);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Responsive: Stack on mobile ── */
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60vh 40vh;
+  }
+
+  .panel-chat {
+    height: 60vh;
+    border-right: none;
+    border-bottom: 1px solid var(--color-obsidian-border);
+  }
+
+  .panel-wisdom {
+    height: 40vh;
+  }
+}

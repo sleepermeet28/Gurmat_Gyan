@@ -1,0 +1,273 @@
+/* ============================================================
+   ChatInput.css – Right Panel: Input Form, Textarea, Buttons
+   ============================================================ */
+
+/* ── Input Section Container ── */
+.chat-input-section {
+  flex-shrink: 0;
+  padding: 0 20px 16px;
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background var(--transition-fast);
+}
+
+.chat-input-section--focused {
+  background: #FDFAF7;
+}
+
+/* ── Divider ── */
+.input-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D9CFBF, transparent);
+  margin-bottom: 4px;
+}
+
+/* ── Input Header Row ── */
+.input-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.input-header-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8B7D6B;
+}
+
+.char-count {
+  font-size: 0.68rem;
+  color: #A0907E;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-fast);
+}
+
+.char-count--over {
+  color: #EF4444;
+  font-weight: 600;
+}
+
+/* ── Textarea Wrapper ── */
+.textarea-wrapper {
+  border: 1.5px solid #DDD3C4;
+  border-radius: var(--radius-md);
+  background: #FDFAF7;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  overflow: hidden;
+}
+
+.textarea-wrapper--focused {
+  border-color: var(--color-blue-primary);
+  box-shadow: 0 0 0 3px rgba(30, 96, 145, 0.1);
+  background: var(--color-white);
+}
+
+/* ── Textarea ── */
+.chat-textarea {
+  width: 100%;
+  min-height: 80px;
+  max-height: 180px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+  padding: 14px 16px;
+  display: block;
+  transition: color var(--transition-fast);
+}
+
+.chat-textarea::placeholder {
+  color: #B0A090;
+  font-style: italic;
+}
+
+.chat-textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ── Action Row ── */
+.input-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-row-spacer {
+  flex: 1;
+}
+
+.submit-hint {
+  font-size: 0.68rem;
+  color: #B0A090;
+  white-space: nowrap;
+  font-style: italic;
+}
+
+/* ── Utility Buttons (paperclip, AI toggle) ── */
+.utility-btn {
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #DDD3C4;
+  background: #F8F3EC;
+  height: 38px;
+}
+
+.utility-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Attachment Button */
+.attachment-btn {
+  width: 38px;
+  color: #8B7D6B;
+}
+
+.attachment-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.attachment-btn:not(:disabled):hover {
+  background: #EEE5D8;
+  border-color: var(--color-gold-dark);
+  color: var(--color-gold-dark);
+  transform: rotate(-15deg);
+}
+
+/* AI Toggle Button */
+.ai-toggle-btn {
+  padding: 0 12px;
+  gap: 5px;
+  min-width: 70px;
+}
+
+.ai-toggle-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8B7D6B;
+  transition: color var(--transition-fast);
+}
+
+.ai-toggle-status {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #A09080;
+  transition: all var(--transition-fast);
+}
+
+.ai-toggle-btn--on {
+  background: linear-gradient(135deg, #EEF7FF, #E0F0FF);
+  border-color: rgba(30, 96, 145, 0.3);
+}
+
+.ai-toggle-btn--on .ai-toggle-badge {
+  color: var(--color-blue-primary);
+}
+
+.ai-toggle-btn--on .ai-toggle-status {
+  color: var(--color-blue-primary);
+}
+
+.ai-toggle-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ── ASK Button ── */
+.ask-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 20px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  background: #A0A8B4;
+  color: rgba(255, 255, 255, 0.7);
+  position: relative;
+  overflow: hidden;
+}
+
+.ask-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1));
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.ask-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ask-btn--ready {
+  background: linear-gradient(135deg, var(--color-blue-primary), #1A5480);
+  color: white;
+  box-shadow: 0 4px 16px rgba(30, 96, 145, 0.4);
+}
+
+.ask-btn--ready:hover {
+  background: linear-gradient(135deg, #2070A8, var(--color-blue-primary));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(30, 96, 145, 0.5);
+}
+
+.ask-btn--ready:hover::before {
+  opacity: 1;
+}
+
+.ask-btn--ready:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 8px rgba(30, 96, 145, 0.3);
+}
+
+.ask-btn--loading {
+  background: linear-gradient(135deg, #1E6091, #1A5480);
+  color: rgba(255,255,255,0.85);
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Keyboard Hint ── */
+.keyboard-hint {
+  font-size: 0.65rem;
+  color: #C0B0A0;
+  text-align: center;
+  line-height: 1.3;
+  padding-top: 2px;
+  font-style: italic;
+}
