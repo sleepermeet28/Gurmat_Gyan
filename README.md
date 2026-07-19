@@ -8,8 +8,11 @@
 
 ```
 Gurmat/
-├── backend/           # Node.js + Express + Claude API
-│   ├── server.js      # Main server with API routes
+├── backend/           # Node.js + Express + Gemini API
+│   ├── server.js      # Main server entry point
+│   ├── routes/        # API routes (modularized)
+│   ├── controllers/   # Request handlers (modularized)
+│   ├── services/      # Gemini API integration (modularized)
 │   ├── .env           # ⚠️ API keys (add your key here!)
 │   └── package.json
 └── frontend/          # React Application
@@ -33,13 +36,13 @@ Gurmat/
 
 ### Step 1: Configure API Key
 
-Edit `backend/.env` and add your Anthropic Claude API key:
+Edit `backend/.env` and add your Google Gemini API key:
 
 ```env
-CLAUDE_API_KEY=sk-ant-...your-key-here...
+GEMINI_API_KEY=your-gemini-api-key-here
 ```
 
-> Get your key at [console.anthropic.com](https://console.anthropic.com/)
+> Get your key at [aistudio.google.com](https://aistudio.google.com/)
 
 ---
 
@@ -76,7 +79,7 @@ App opens at **http://localhost:3000** 🎉
 
 | Feature | Description |
 |---|---|
-| 💬 **Conversation Memory** | Claude remembers full chat history across turns |
+| 💬 **Conversation Memory** | Gemini remembers full chat history across turns |
 | 📝 **Markdown Rendering** | Bot responses render with bold, lists, headers |
 | 🎨 **Premium Dark UI** | Obsidian/gold left panel, white right panel |
 | 🖼️ **Scholar Avatar** | Animated Sikh scholar with status indicators |
@@ -93,7 +96,7 @@ App opens at **http://localhost:3000** 🎉
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/health` | Server health check |
-| `POST` | `/api/chat` | Send message to Claude |
+| `POST` | `/api/chat` | Send message to Gemini |
 
 ### POST `/api/chat` Payload:
 ```json

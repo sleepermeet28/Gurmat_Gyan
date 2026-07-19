@@ -3,8 +3,12 @@
  * Right panel: Scholar avatar display, animated status indicator,
  * wave-style audio visualization, and contextual state management.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import * as PIXI from 'pixi.js';
+import { Live2DModel } from 'pixi-live2d-display/cubism4';
 import './WisdomPanel.css';
+
+window.PIXI = PIXI;
 
 /* ── Wave Audio Visualizer ── */
 const AudioWave = ({ active }) => (
@@ -47,12 +51,78 @@ const STATUS_SUBLABELS = {
    WisdomPanel Component
    ══════════════════════════════════════════════ */
 const WisdomPanel = ({ botStatus }) => {
+  const canvasRef = useRef(null);
   const [avatarLoaded, setAvatarLoaded] = useState(false);
 
-  // Floating animation keyframe reset on status change
-  useEffect(() => {}, [botStatus]);
-
   const isActive = botStatus !== 'idle';
+
+  useEffect(() => {
+    let isMounted = true;
+    let app;
+
+    // Cubism 4 models require the native Core SDK as a global script,
+    // loaded via a <script> tag in public/index.html — NOT via npm.
+    // If this is missing, Live2DModel.from() will fail silently later.
+    if (!window.Live2DCubismCore) {
+      console.error(
+        '[WisdomPanel] window.Live2DCubismCore is missing. Add ' +
+        '<script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script> ' +
+        'to public/index.html, above your bundled app script.'
+      );
+      return () => { isMounted = false; };
+    }
+
+    try {
+      app = new PIXI.Application({
+        view: canvasRef.current,
+        transparent: true, // valid in pixi.js v6; would need backgroundAlpha: 0 in v7
+        width: 500,
+        height: 500,
+      });
+    } catch (err) {
+      console.error('[WisdomPanel] Failed to create PIXI.Application:', err);
+      return () => { isMounted = false; };
+    }
+
+    Live2DModel.from('/Avatar/Gemini_Generated_Avatar_For_GurmatAI_Live2d.model3.json')
+      .then((model) => {
+        if (!isMounted || !app.stage) {
+          model.destroy();
+          return;
+        }
+
+        app.stage.addChild(model);
+        model.interactive = false;
+        console.log('[WisdomPanel] Avatar loaded! Original size:', model.width, model.height);
+
+        // Calculate scale to fit inside 500x500
+        const scale = 500 / Math.max(model.width, model.height);
+        model.scale.set(scale);
+
+        // Center the model in the canvas
+        model.x = 250 - (model.width / 2);
+        model.y = 250 - (model.height / 2);
+
+        setAvatarLoaded(true);
+      })
+      .catch((err) => {
+        console.error('[WisdomPanel] Failed to load Live2D model:', err);
+      });
+
+    return () => {
+      isMounted = false;
+      if (!app) return;
+      try {
+        // IMPORTANT: first arg is `removeView`. Passing `true` here rips the
+        // <canvas> DOM node out of the page — which is why it was vanishing
+        // from the Elements tab. React owns that node's lifecycle, so we
+        // pass `false` and only let Pixi clean up its own resources.
+        app.destroy(false, { children: true, texture: true, baseTexture: true });
+      } catch (error) {
+        console.warn('[WisdomPanel] Error during PIXI cleanup:', error);
+      }
+    };
+  }, []);
 
   return (
     <div className="wisdom-panel">
@@ -72,27 +142,18 @@ const WisdomPanel = ({ botStatus }) => {
 
       {/* ── Avatar Section ── */}
       <div className="avatar-section">
-        {/* Decorative rings */}
-        <div className={`avatar-ring avatar-ring--outer ${isActive ? 'avatar-ring--animated' : ''}`} />
-        <div className={`avatar-ring avatar-ring--inner ${isActive ? 'avatar-ring--animated' : ''}`} />
-
-        {/* Glow effect */}
-        <div className={`avatar-glow ${isActive ? 'avatar-glow--active' : ''}`} />
-
-        {/* Scholar Image */}
+        {/* Live2D Avatar Canvas */}
         <div className="avatar-frame">
-          <img
-            src="/scholar-avatar.png"
-            alt="Gurmat Gyan – Wise Sikh Scholar"
-            className={`scholar-image ${avatarLoaded ? 'scholar-image--loaded' : ''} ${isActive ? 'scholar-image--active' : ''}`}
-            onLoad={() => setAvatarLoaded(true)}
-            draggable={false}
+          <canvas
+            ref={canvasRef}
+            style={{ width: '400px', height: '400px' }}
           />
-          {!avatarLoaded && (
-            <div className="avatar-placeholder" aria-hidden="true">
-              <div className="avatar-placeholder-icon">🙏</div>
-            </div>
-          )}
+          {/* Decorative rings */}
+          <div className={`avatar-ring avatar-ring--outer ${isActive ? 'avatar-ring--animated' : ''}`} />
+          <div className={`avatar-ring avatar-ring--inner ${isActive ? 'avatar-ring--animated' : ''}`} />
+
+          {/* Glow effect */}
+          <div className={`avatar-glow ${isActive ? 'avatar-glow--active' : ''}`} />
         </div>
 
         {/* Floating particles (decorative) */}

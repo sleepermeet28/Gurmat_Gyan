@@ -1,0 +1,17 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "Gemini_Generated_Avatar_For_GurmatAI_Live2d.moc3",
+		"Textures": [
+			"Gemini_Generated_Avatar_For_GurmatAI_Live2d.2048/texture_00.png"
+		],
+		"DisplayInfo": "Gemini_Generated_Avatar_For_GurmatAI_Live2d.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "expression1",
+				"File": "facial expression.exp3.json"
+			}
+		]
+	},
+	"HitAreas": []
+}
