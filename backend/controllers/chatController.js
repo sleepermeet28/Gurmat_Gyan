@@ -45,10 +45,21 @@ async function handleChat(req, res) {
     // ── Gemini API Call ──
     const result = await geminiService.generateChatResponse(messages);
 
+    let audioBase64 = null;
+    try {
+      const audioBuffer = await geminiService.convertTextToSpeech(result.text);
+      audioBase64 = audioBuffer.toString('base64');
+    } catch (ttsError) {
+      console.error('❌ TTS Error (continuing without audio):', ttsError);
+      // We don't throw here so the user at least gets the text response
+    }
+
+    console.log(`✅ Response and Audio generated successfully`);
     console.log(`✅ Response generated successfully (${result.usage?.output_tokens || '?'} tokens)`);
 
     return res.json({
       message: result.text,
+      audio: audioBase64,
       usage: result.usage,
       model: result.model,
     });

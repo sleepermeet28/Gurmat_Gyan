@@ -1,3 +1,4 @@
 backend/.env
+backend/Credential_Google_Cloud_Key/
 backend/node_modules
 frontend/node_modules

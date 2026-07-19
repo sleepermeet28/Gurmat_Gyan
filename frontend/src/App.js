@@ -54,6 +54,11 @@ function App() {
 
       const data = await response.json();
 
+      if (data.audio) {
+        const audio = new Audio(`data:audio/mpeg;base64,${data.audio}`);
+        audio.play();
+      }
+
       if (!response.ok) {
         throw new Error(data.message || `Server error: ${response.status}`);
       }

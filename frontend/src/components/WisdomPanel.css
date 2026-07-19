@@ -209,8 +209,8 @@
 /* Avatar Frame */
 .avatar-frame {
   position: relative;
-  width: 200px;
-  height: 230px;
+  width: 380px;
+  height: 380px;
   border-radius: 30% 30% 50% 50%;
   overflow: hidden;
   box-shadow:

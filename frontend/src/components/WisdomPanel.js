@@ -93,6 +93,7 @@ const WisdomPanel = ({ botStatus }) => {
 
         app.stage.addChild(model);
         model.interactive = false;
+        model.autoInteract = false;
         console.log('[WisdomPanel] Avatar loaded! Original size:', model.width, model.height);
 
         // Calculate scale to fit inside 500x500
@@ -126,19 +127,6 @@ const WisdomPanel = ({ botStatus }) => {
 
   return (
     <div className="wisdom-panel">
-      {/* ── Panel Header ── */}
-      <div className="wisdom-header">
-        <div className="wisdom-header-line" />
-        <span className="wisdom-header-text">Wisdom Panel</span>
-        <div className="wisdom-header-line" />
-      </div>
-
-      {/* ── Top Status Bar ── */}
-      <div className={`status-bar ${isActive ? 'status-bar--active' : ''}`}>
-        <StatusDot status={botStatus} />
-        <AudioWave active={isActive} />
-        <span className="status-label">{STATUS_LABELS[botStatus]}</span>
-      </div>
 
       {/* ── Avatar Section ── */}
       <div className="avatar-section">
@@ -146,7 +134,7 @@ const WisdomPanel = ({ botStatus }) => {
         <div className="avatar-frame">
           <canvas
             ref={canvasRef}
-            style={{ width: '400px', height: '400px' }}
+            style={{ width: '370px', height: '380px' }}
           />
           {/* Decorative rings */}
           <div className={`avatar-ring avatar-ring--outer ${isActive ? 'avatar-ring--animated' : ''}`} />
@@ -176,26 +164,7 @@ const WisdomPanel = ({ botStatus }) => {
         <span className="status-sublabel">{STATUS_SUBLABELS[botStatus]}</span>
       </div>
 
-      {/* ── Decorative Quote ── */}
-      <div className="wisdom-quote">
-        <span className="quote-symbol">❝</span>
-        <p className="quote-text">
-          ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ
-        </p>
-        <p className="quote-translation">
-          True is His Name, Creative His Personality and Immortal His Form
-        </p>
       </div>
-
-      {/* ── Decorative Bottom Border ── */}
-      <div className="wisdom-panel-footer">
-        <div className="footer-dots">
-          {[...Array(3)].map((_, i) => (
-            <span key={i} className="footer-dot" style={{ animationDelay: `${i * 0.5}s` }} />
-          ))}
-        </div>
-      </div>
-    </div>
   );
 };
 
