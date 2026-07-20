@@ -6,6 +6,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as PIXI from 'pixi.js';
 import { Live2DModel } from 'pixi-live2d-display/cubism4';
+import { lipSyncManager } from './lipSyncManager';
 import './WisdomPanel.css';
 
 window.PIXI = PIXI;
@@ -50,10 +51,10 @@ const STATUS_SUBLABELS = {
 /* ══════════════════════════════════════════════
    WisdomPanel Component
    ══════════════════════════════════════════════ */
-const WisdomPanel = ({ botStatus }) => {
+const WisdomPanel = ({ botStatus , currentAudio }) => {
   const canvasRef = useRef(null);
   const [avatarLoaded, setAvatarLoaded] = useState(false);
-
+  const modelRef = useRef(null);  
   const isActive = botStatus !== 'idle';
 
   useEffect(() => {
@@ -92,6 +93,7 @@ const WisdomPanel = ({ botStatus }) => {
         }
 
         app.stage.addChild(model);
+        modelRef.current = model;
         model.interactive = false;
         model.autoInteract = false;
         console.log('[WisdomPanel] Avatar loaded! Original size:', model.width, model.height);
@@ -112,6 +114,7 @@ const WisdomPanel = ({ botStatus }) => {
 
     return () => {
       isMounted = false;
+      modelRef.current = null;
       if (!app) return;
       try {
         // IMPORTANT: first arg is `removeView`. Passing `true` here rips the
@@ -124,6 +127,11 @@ const WisdomPanel = ({ botStatus }) => {
       }
     };
   }, []);
+  useEffect(() => {
+    if (currentAudio && modelRef.current) {
+      lipSyncManager.setupAudio(currentAudio, modelRef.current);
+    }
+  }, [currentAudio]);
 
   return (
     <div className="wisdom-panel">

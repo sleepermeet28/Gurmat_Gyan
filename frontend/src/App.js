@@ -9,18 +9,31 @@ import ChatInput from './components/ChatInput';
 import './App.css';
 
 function App() {
-  // ── Conversation State (persisted across turns for Claude's memory) ──
+  // ── Conversation State (persisted across turns) ──
   const [messages, setMessages] = useState([
     {
       id: 'welcome',
       role: 'assistant',
-      content: `**Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!** 🙏\n\nSat Sri Akal, dear seeker. I am **Gurmat Gyan**, your guide to the profound wisdom of Sikhi.\n\nYou may ask me about:\n- **The ten Sikh Gurus** and their divine teachings\n- **Gurbani** verses and their spiritual meanings\n- **Sikh history** — battles, sacrifices, and key events\n- **Gurmat philosophy** and the path of righteous living\n- **Sikh ceremonies**, traditions, and the Rehat Maryada\n\nWhat wisdom do you seek today?`,
+      content: `**ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਿਹ!** 🙏
+
+ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਪਿਆਰੇ ਜਗਿਆਸੂ। ਮੈਂ **ਗੁਰਮਤਿ ਗਿਆਨ** ਹਾਂ, ਸਿੱਖੀ ਦੀ ਅਥਾਹ ਬੁੱਧੀ ਵੱਲ ਤੁਹਾਡਾ ਮਾਰਗਦਰਸ਼ਕ।
+
+ਤੁਸੀਂ ਮੈਨੂੰ ਇਹਨਾਂ ਵਿਸ਼ਿਆਂ ਬਾਰੇ ਪੁੱਛ ਸਕਦੇ ਹੋ:
+
+* **ਦਸ ਸਿੱਖ ਗੁਰੂ ਸਾਹਿਬਾਨ** ਅਤੇ ਉਹਨਾਂ ਦੀਆਂ ਇਲਾਹੀ ਸਿੱਖਿਆਵਾਂ
+* **ਗੁਰਬਾਣੀ** ਦੀਆਂ ਤੁਕਾਂ ਅਤੇ ਉਹਨਾਂ ਦੇ ਅਧਿਆਤਮਿਕ ਅਰਥ
+* **ਸਿੱਖ ਇਤਿਹਾਸ** — ਜੰਗਾਂ, ਕੁਰਬਾਨੀਆਂ ਅਤੇ ਮੁੱਖ ਘਟਨਾਵਾਂ
+* **ਗੁਰਮਤਿ ਫਲਸਫਾ** ਅਤੇ ਧਰਮੀ ਜੀਵਨ ਦਾ ਮਾਰਗ
+* **ਸਿੱਖ ਰੀਤੀ-ਰਿਵਾਜ**, ਪਰੰਪਰਾਵਾਂ ਅਤੇ ਰਹਿਤ ਮਰਯਾਦਾ
+
+ਅੱਜ ਤੁਸੀਂ ਕਿਹੜਾ ਗਿਆਨ ਪ੍ਰਾਪਤ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?`,
       timestamp: new Date(),
     }
   ]);
   const [isLoading, setIsLoading] = useState(false);
-  const [botStatus, setBotStatus] = useState('idle'); // 'idle' | 'listening' | 'thinking'
+  const [botStatus, setBotStatus] = useState('idle'); // 'idle' | 'thinking' | 'speaking'
   const [error, setError] = useState(null);
+  const [currentAudio, setCurrentAudio] = useState(null);
 
   /**
    * Sends a message to the backend and appends the response
@@ -54,11 +67,6 @@ function App() {
 
       const data = await response.json();
 
-      if (data.audio) {
-        const audio = new Audio(`data:audio/mpeg;base64,${data.audio}`);
-        audio.play();
-      }
-
       if (!response.ok) {
         throw new Error(data.message || `Server error: ${response.status}`);
       }
@@ -71,13 +79,34 @@ function App() {
       };
 
       setMessages(prev => [...prev, assistantMessage]);
+
+      // Handle Audio Playback and Lip Sync
+      if (data.audio) {
+        setBotStatus('speaking');
+        const audio = new Audio(`data:audio/mpeg;base64,${data.audio}`);
+        
+        setCurrentAudio(audio);
+
+        audio.play().catch(err => {
+          console.error('Audio playback error:', err);
+          setBotStatus('idle');
+          setCurrentAudio(null);
+        });
+
+        audio.onended = () => {
+          setBotStatus('idle');
+          setCurrentAudio(null);
+        };
+      } else {
+        setBotStatus('idle');
+      }
+
     } catch (err) {
       console.error('Chat error:', err);
       setError(err.message || 'Failed to get a response. Please try again.');
-      // Remove the optimistically added user message on failure? No – keep it so user sees what they sent
+      setBotStatus('idle');
     } finally {
       setIsLoading(false);
-      setBotStatus('idle');
     }
   }, [messages, isLoading]);
 
@@ -95,7 +124,7 @@ function App() {
 
       {/* ── Right Panel: Wisdom Panel (40%) ── */}
       <div className="panel panel-wisdom">
-        <WisdomPanel botStatus={botStatus} />
+        <WisdomPanel botStatus={botStatus} currentAudio={currentAudio} />
         <ChatInput
           onSend={sendMessage}
           isLoading={isLoading}
